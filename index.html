@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Maa ❤️</title>
+  <meta name="description" content="A cinematic birthday website for Maa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0d0a0a;
+      --cream: #f8efe6;
+      --blush: #f2d8dc;
+      --gold: #d6b06b;
+      --gold-soft: rgba(214,176,107,.35);
+      --text: #fffaf6;
+      --muted: rgba(255,250,246,.78);
+      --glass: rgba(255,255,255,.10);
+      --glass-strong: rgba(255,255,255,.16);
+      --border: rgba(255,255,255,.18);
+      --shadow: 0 20px 60px rgba(0,0,0,.28);
+      --radius: 24px;
+      --ease: cubic-bezier(.22,.61,.36,1);
+    }
+
+    *{ box-sizing:border-box; margin:0; padding:0; }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(242,216,220,.12), transparent 22%),
+        radial-gradient(circle at 80% 20%, rgba(214,176,107,.10), transparent 25%),
+        radial-gradient(circle at 50% 100%, rgba(255,255,255,.04), transparent 35%),
+        #0b0909;
+      color:var(--text);
+      overflow-x:hidden;
+      line-height:1.6;
+    }
+
+    h1,h2,h3,h4{
+      font-family:'Playfair Display', serif;
+      letter-spacing:.02em;
+      font-weight:700;
+    }
+
+    img{
+      display:block;
+      max-width:100%;
+    }
+
+    a, button{
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .particles{
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:0;
+      opacity:.55;
+    }
+
+    .page{
+      position:relative;
+      z-index:1;
+    }
+
+    .intro{
+      position:fixed;
+      inset:0;
+      z-index:999;
+      background:#000;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      transition:opacity 1.5s ease, visibility 1.5s ease;
+    }
+
+    .intro.hide{
+      opacity:0;
+      visibility:hidden;
+    }
+
+    .intro::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at center, rgba(255,255,255,.04), transparent 40%),
+        linear-gradient(to bottom, rgba(255,255,255,.03), rgba(0,0,0,.08));
+      pointer-events:none;
+    }
+
+    .intro-inner{
+      width:min(92vw, 900px);
+      text-align:center;
+      padding:2rem;
+    }
+
+    .intro-line{
+      display:inline-block;
+      font-family:'Playfair Display', serif;
+      font-size:clamp(1.7rem, 4vw, 4rem);
+      color:var(--cream);
+      min-height:1.3em;
+      white-space:nowrap;
+      overflow:hidden;
+      border-right:2px solid rgba(255,255,255,.7);
+      width:0;
+      opacity:0;
+      text-shadow:0 0 24px rgba(255,255,255,.12);
+    }
+
+    .intro-line.type{
+      opacity:1;
+      animation: typing 3.3s steps(34,end) forwards, caret .9s step-end infinite;
+    }
+
+    @keyframes typing{
+      from{ width:0; }
+      to{ width:100%; }
+    }
+
+    @keyframes caret{
+      50%{ border-color:transparent; }
+    }
+
+    .hero-spacer{
+      height:100vh;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      padding:2rem 1rem 2.5rem;
+      background:linear-gradient(to bottom, #000 0%, rgba(8,7,7,1) 55%, rgba(13,10,10,.96) 100%);
+      text-align:center;
+    }
+
+    .hero-note{
+      color:rgba(255,255,255,.58);
+      font-size:.9rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+    }
+
+    .photo-film{
+      position:relative;
+    }
+
+    .photo-scene{
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      isolation:isolate;
+      background:#090707;
+    }
+
+    .photo-scene::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:2;
+      background:
+        linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.10) 38%, rgba(0,0,0,.28) 100%),
+        radial-gradient(circle at center, transparent 40%, rgba(0,0,0,.22) 100%);
+      pointer-events:none;
+    }
+
+    .photo-scene::after{
+      content:"";
+      position:absolute;
+      inset:-10%;
+      z-index:3;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,244,230,.05), transparent 20%),
+        radial-gradient(circle at 80% 30%, rgba(214,176,107,.05), transparent 18%);
+      mix-blend-mode:screen;
+      pointer-events:none;
+      opacity:.6;
+    }
+
+    .photo-wrap{
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+    }
+
+    .photo-wrap img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transform:scale(1.12);
+      filter:blur(18px) brightness(.72) saturate(.96);
+      opacity:0;
+      transition:
+        opacity 1.4s var(--ease),
+        filter 1.6s var(--ease),
+        transform 9s var(--ease);
+      will-change:transform, filter, opacity;
+    }
+
+    .photo-scene.in-view .photo-wrap img{
+      opacity:1;
+      filter:blur(0) brightness(.88) saturate(1.02);
+      transform:scale(1.02);
+      animation: kenburns 14s var(--ease) forwards;
+    }
+
+    @keyframes kenburns{
+      0%{ transform:scale(1.06) translate3d(0,0,0); }
+      100%{ transform:scale(1.16) translate3d(0,-1.5%,0); }
+    }
+
+    .scene-caption{
+      position:relative;
+      z-index:4;
+      width:min(92vw, 860px);
+      margin-top:auto;
+      margin-bottom:8vh;
+      padding:1.1rem 1.2rem;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:22px;
+      background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      box-shadow:var(--shadow);
+      opacity:0;
+      transform:translateY(30px);
+      transition:opacity 1s ease .3s, transform 1s ease .3s;
+    }
+
+    .photo-scene.in-view .scene-caption{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .caption-kicker{
+      display:block;
+      margin-bottom:.45rem;
+      font-size:.78rem;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      color:rgba(255,245,236,.68);
+    }
+
+    .caption-text{
+      font-family:'Playfair Display', serif;
+      font-size:clamp(1.3rem, 2.3vw, 2.4rem);
+      color:var(--cream);
+      min-height:2.8em;
+      white-space:normal;
+      text-shadow:0 2px 14px rgba(0,0,0,.25);
+    }
+
+    .caption-text.typing{
+      position:relative;
+    }
+
+    .caption-text.typing::after{
+      content:"";
+      display:inline-block;
+      width:2px;
+      height:1em;
+      background:rgba(255,255,255,.8);
+      vertical-align:-.1em;
+      margin-left:8px;
+      animation:caret .85s step-end infinite;
+    }
+
+    .content-section{
+      position:relative;
+      padding:clamp(4rem, 8vw, 7rem) 1.2rem;
+    }
+
+    .content-shell{
+      width:min(1120px, 100%);
+      margin:0 auto;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:clamp(2rem, 5vw, 4rem);
+      color:var(--cream);
+      margin-bottom:.8rem;
+    }
+
+    .section-sub{
+      text-align:center;
+      max-width:760px;
+      margin:0 auto 2.5rem;
+      color:var(--muted);
+      font-size:1rem;
+    }
+
+    .glass-panel{
+      background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+      border:1px solid var(--border);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+    }
+
+    .cards-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:1.2rem;
+      perspective:1200px;
+    }
+
+    .flip-card{
+      position:relative;
+      min-height:280px;
+      cursor:pointer;
+      transform-style:preserve-3d;
+    }
+
+    .flip-card-inner{
+      position:relative;
+      width:100%;
+      height:100%;
+      min-height:280px;
+      transition:transform .9s var(--ease);
+      transform-style:preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-card-inner{
+      transform:rotateY(180deg);
+    }
+
+    .flip-face{
+      position:absolute;
+      inset:0;
+      padding:1.4rem;
+      border-radius:28px;
+      backface-visibility:hidden;
+      overflow:hidden;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.07));
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow:var(--shadow);
+    }
+
+    .flip-face::before{
+      content:"";
+      position:absolute;
+      inset:auto -30% -35% auto;
+      width:180px;
+      height:180px;
+      background:radial-gradient(circle, rgba(214,176,107,.18), transparent 65%);
+      pointer-events:none;
+    }
+
+    .flip-front{
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .flip-back{
+      transform:rotateY(180deg);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:.9rem;
+    }
+
+    .card-number{
+      font-size:.84rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:rgba(255,244,230,.7);
+    }
+
+    .card-title{
+      font-family:'Playfair Display', serif;
+      font-size:1.55rem;
+      color:var(--cream);
+      line-height:1.2;
+    }
+
+    .card-hint,
+    .card-copy{
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .letter-wrap{
+      padding:clamp(1.2rem, 2vw, 1.8rem);
+    }
+
+    .letter-card{
+      padding:clamp(1.4rem, 4vw, 3rem);
+      border-radius:32px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .letter-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)),
+        radial-gradient(circle at top right, rgba(214,176,107,.10), transparent 25%);
+      pointer-events:none;
+    }
+
+    .letter-lines{
+      position:relative;
+      z-index:1;
+      max-width:820px;
+      margin:0 auto;
+    }
+
+    .letter-line{
+      opacity:0;
+      transform:translateY(26px);
+      filter:blur(8px);
+      transition:opacity 1s ease, transform 1s ease, filter 1s ease;
+      color:rgba(255,249,243,.92);
+      font-size:clamp(1rem, 2vw, 1.12rem);
+      margin-bottom:1rem;
+    }
+
+    .letter-line.reveal{
+      opacity:1;
+      transform:translateY(0);
+      filter:blur(0);
+    }
+
+    .finale{
+      padding-bottom:7rem;
+    }
+
+    .finale-box{
+      position:relative;
+      overflow:hidden;
+      padding:clamp(2rem, 4vw, 3rem);
+      text-align:center;
+      border-radius:32px;
+    }
+
+    .finale-box::before{
+      content:"";
+      position:absolute;
+      inset:-20%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(242,216,220,.16), transparent 20%),
+        radial-gradient(circle at 70% 35%, rgba(214,176,107,.18), transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(255,255,255,.08), transparent 24%);
+      animation:floatGlow 8s ease-in-out infinite alternate;
+      pointer-events:none;
+    }
+
+    @keyframes floatGlow{
+      from{ transform:translateY(-10px) scale(1); }
+      to{ transform:translateY(10px) scale(1.06); }
+    }
+
+    .finale-heading{
+      position:relative;
+      z-index:1;
+      font-size:clamp(2rem, 5vw, 4rem);
+      margin-bottom:1rem;
+      color:var(--cream);
+    }
+
+    .finale-copy{
+      position:relative;
+      z-index:1;
+      max-width:700px;
+      margin:0 auto 1.8rem;
+      color:var(--muted);
+    }
+
+    .surprise-btn{
+      position:relative;
+      z-index:1;
+      border:none;
+      outline:none;
+      cursor:pointer;
+      padding:1rem 1.5rem;
+      border-radius:999px;
+      font:600 1rem 'Poppins', sans-serif;
+      color:#3b2714;
+      background:linear-gradient(135deg, #f8e8cf, #e7c48a, #f1dfbd);
+      box-shadow:
+        0 12px 30px rgba(214,176,107,.22),
+        inset 0 1px 0 rgba(255,255,255,.65);
+      transition:transform .35s ease, box-shadow .35s ease, filter .35s ease;
+    }
+
+    .surprise-btn:hover{
+      transform:translateY(-3px) scale(1.01);
+      box-shadow:
+        0 18px 40px rgba(214,176,107,.28),
+        inset 0 1px 0 rgba(255,255,255,.8);
+      filter:saturate(1.05);
+    }
+
+    .surprise-message{
+      position:relative;
+      z-index:1;
+      margin-top:1.5rem;
+      min-height:2.2rem;
+      font-family:'Playfair Display', serif;
+      font-size:clamp(1.3rem, 3vw, 2rem);
+      color:var(--cream);
+      opacity:0;
+      transform:translateY(12px);
+      transition:opacity .8s ease, transform .8s ease;
+    }
+
+    .surprise-message.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .confetti{
+      position:fixed;
+      top:-16px;
+      width:10px;
+      height:18px;
+      opacity:.95;
+      pointer-events:none;
+      z-index:1000;
+      animation:fall linear forwards;
+      border-radius:2px;
+    }
+
+    @keyframes fall{
+      to{
+        transform:translate3d(var(--x-end), 110vh, 0) rotate(760deg);
+        opacity:.98;
+      }
+    }
+
+    .fade-block{
+      opacity:0;
+      transform:translateY(26px);
+      filter:blur(8px);
+      transition:opacity 1s ease, transform 1s ease, filter 1s ease;
+    }
+
+    .fade-block.in-view{
+      opacity:1;
+      transform:translateY(0);
+      filter:blur(0);
+    }
+
+    footer{
+      padding:2rem 1rem 3rem;
+      text-align:center;
+      color:rgba(255,255,255,.45);
+      font-size:.9rem;
+    }
+
+    @media (max-width: 920px){
+      .cards-grid{
+        grid-template-columns:1fr;
+      }
+
+      .photo-scene.in-view .photo-wrap img{
+        animation:kenburnsMobile 12s var(--ease) forwards;
+      }
+
+      @keyframes kenburnsMobile{
+        0%{ transform:scale(1.08) translate3d(0,0,0); }
+        100%{ transform:scale(1.18) translate3d(0,-1%,0); }
+      }
+
+      .scene-caption{
+        margin-bottom:6vh;
+      }
+
+      .intro-line{
+        white-space:normal;
+        border-right:none;
+        width:100%;
+      }
+
+      .intro-line.type{
+        animation:none;
+        opacity:1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *,
+      *::before,
+      *::after{
+        animation:none !important;
+        transition:none !important;
+        scroll-behavior:auto !important;
+      }
+      .intro{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-inner">
+      <div class="intro-line" id="introType">Maa… I saved some moments for you ❤️</div>
+    </div>
+  </div>
+
+  <div class="page">
+    <header class="hero-spacer" aria-label="Intro spacer">
+      <p class="hero-note">Scroll slowly · every frame is for her</p>
+    </header>
+
+    <main>
+      <section class="photo-film" aria-label="Photo movie">
+        <article class="photo-scene observe" aria-label="Memory 1">
+          <div class="photo-wrap">
+            <img src="https://i.ibb.co/gMs8WPYn/Snapchat-1791933352.jpg" alt="A cherished memory with Maa" loading="eager">
+          </div>
+          <div class="scene-caption">
+            <span class="caption-kicker">A saved frame</span>
+            <p class="caption-text" data-text="Some moments never become old, because they still feel like home."></p>
+            <!-- EDIT CAPTION HERE -->
+          </div>
+        </article>
+
+        <article class="photo-scene observe" aria-label="Memory 2">
+          <div class="photo-wrap">
+            <img src="https://i.ibb.co/p6yhR78x/Snapchat-381999221.jpg" alt="A beautiful memory with Maa" loading="lazy">
+          </div>
+          <div class="scene-caption">
+            <span class="caption-kicker">A little memory</span>
+            <p class="caption-text" data-text="Even when I said nothing, I was still keeping this smile in my heart."></p>
+            <!-- EDIT CAPTION HERE -->
+          </div>
+        </article>
+
+        <article class="photo-scene observe" aria-label="Memory 3">
+          <div class="photo-wrap">
+            <img src="https://i.ibb.co/0yKGgYpc/IMG-20250428-WA0028.jpg" alt="A treasured photograph for Maa" loading="lazy">
+          </div>
+          <div class="scene-caption">
+            <span class="caption-kicker">A quiet chapter</span>
+            <p class="caption-text" data-text="You may have forgotten this day, but I never forgot how it felt."></p>
+            <!-- EDIT CAPTION HERE -->
+          </div>
+        </article>
+
+        <article class="photo-scene observe" aria-label="Memory 4">
+          <div class="photo-wrap">
+            <img src="https://i.ibb.co/Vp3wsRjw/IMG-20230201-WA0003-0.jpg" alt="A loving moment remembered" loading="lazy">
+          </div>
+          <div class="scene-caption">
+            <span class="caption-kicker">Still glowing</span>
+            <p class="caption-text" data-text="Every picture keeps a version of love that words still struggle to explain."></p>
+            <!-- EDIT CAPTION HERE -->
+          </div>
+        </article>
+
+        <article class="photo-scene observe" aria-label="Memory 5">
+          <div class="photo-wrap">
+            <img src="https://i.ibb.co/jvvk4nt7/IMG-20250428-WA0030.jpg" alt="A special frame with Maa" loading="lazy">
+          </div>
+          <div class="scene-caption">
+            <span class="caption-kicker">Held forever</span>
+            <p class="caption-text" data-text="I kept these moments safe, because they carry your warmth with them."></p>
+            <!-- EDIT CAPTION HERE -->
+          </div>
+        </article>
+
+        <article class="photo-scene observe" aria-label="Memory 6">
+          <div class="photo-wrap">
+            <img src="https://i.ibb.co/0j8Wpjby/Screenshot-20250716-131428.jpg" alt="A final memory frame for Maa" loading="lazy">
+          </div>
+          <div class="scene-caption">
+            <span class="caption-kicker">One more memory</span>
+            <p class="caption-text" data-text="And if love had a gallery, every wall in it would begin with you."></p>
+            <!-- EDIT CAPTION HERE -->
+          </div>
+        </article>
+      </section>
+
+      <section class="content-section fade-block observe" aria-labelledby="remember-title">
+        <div class="content-shell">
+          <h2 class="section-title" id="remember-title">Things You Never Noticed I Remember</h2>
+          <p class="section-sub">
+            The little details. The ordinary miracles. The small things that became permanent.
+          </p>
+
+          <div class="cards-grid">
+            <div class="flip-card" tabindex="0" role="button" aria-label="Flip memory card 1">
+              <div class="flip-card-inner">
+                <div class="flip-face flip-front">
+                  <span class="card-number">Memory 01</span>
+                  <h3 class="card-title">Your way of checking on everyone first</h3>
+                  <p class="card-hint">Tap to flip</p>
+                </div>
+                <div class="flip-face flip-back">
+                  <h3 class="card-title">I noticed it all</h3>
+                  <p class="card-copy">
+                    Before you ever rested, you made sure everyone else was okay. That kind of love becomes a language children never forget.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" tabindex="0" role="button" aria-label="Flip memory card 2">
+              <div class="flip-card-inner">
+                <div class="flip-face flip-front">
+                  <span class="card-number">Memory 02</span>
+                  <h3 class="card-title">How your voice could calm a whole day</h3>
+                  <p class="card-hint">Tap to flip</p>
+                </div>
+                <div class="flip-face flip-back">
+                  <h3 class="card-title">That comfort stayed</h3>
+                  <p class="card-copy">
+                    Even now, some peace in my life still sounds like you saying my name the way only you could.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" tabindex="0" role="button" aria-label="Flip memory card 3">
+              <div class="flip-card-inner">
+                <div class="flip-face flip-front">
+                  <span class="card-number">Memory 03</span>
+                  <h3 class="card-title">The sacrifices you made look effortless</h3>
+                  <p class="card-hint">Tap to flip</p>
+                </div>
+                <div class="flip-face flip-back">
+                  <h3 class="card-title">But I remember</h3>
+                  <p class="card-copy">
+                    I know love often looked like quiet tiredness, hidden worry, and strength you never announced. I saw more than I said.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" aria-labelledby="letter-title">
+        <div class="content-shell letter-wrap">
+          <div class="letter-card glass-panel">
+            <h2 class="section-title" id="letter-title">A Letter I Never Said Properly</h2>
+            <p class="section-sub">
+              Some feelings arrive late in words, even when they have lived in the heart for years.
+            </p>
+
+            <div class="letter-lines">
+              <p class="letter-line">Maa, I don’t think I have ever fully told you how much of my strength began with you.</p>
+              <p class="letter-line">So much of what I am today was built from your patience, your prayers, your sacrifices, and your silent courage.</p>
+              <p class="letter-line">There were days when you gave more than anyone noticed, and somehow still smiled as if love was easy.</p>
+              <p class="letter-line">I remember more than I say. I understand more than I used to.</p>
+              <p class="letter-line">If I ever seemed too quiet, too distracted, or too late in expressing myself, please know my love was never missing.</p>
+              <p class="letter-line">It was just waiting for the right moment to become visible.</p>
+              <p class="letter-line">Today, I only want you to feel what you have always made others feel: cherished, protected, and deeply loved.</p>
+              <p class="letter-line">Happy Birthday, Maa. You are one of the greatest blessings my life has ever known.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section finale fade-block observe" aria-labelledby="final-title">
+        <div class="content-shell">
+          <div class="finale-box glass-panel">
+            <h2 class="finale-heading" id="final-title">I will make you proud.</h2>
+            <p class="finale-copy">
+              For every unseen prayer, every sacrifice, every quiet act of love — this promise is for you.
+            </p>
+            <button class="surprise-btn" id="surpriseBtn" type="button">Click here, Maa</button>
+            <div class="surprise-message" id="surpriseMessage">Happy Birthday ❤️ I love you</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Made with love, memory, and gratitude.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const intro = document.getElementById('intro');
+      const introType = document.getElementById('introType');
+
+      setTimeout(() => {
+        introType.classList.add('type');
+      }, 2000);
+
+      setTimeout(() => {
+        intro.classList.add('hide');
+      }, 6200);
+    })();
+
+    (function () {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+
+            const caption = entry.target.querySelector('.caption-text');
+            if (caption && !caption.dataset.typed) {
+              typeCaption(caption, caption.dataset.text || '');
+              caption.dataset.typed = 'true';
+            }
+          }
+        });
+      }, {
+        threshold: 0.35
+      });
+
+      document.querySelectorAll('.observe').forEach(el => observer.observe(el));
+
+      function typeCaption(el, text) {
+        let i = 0;
+        el.classList.add('typing');
+        el.textContent = '';
+        const timer = setInterval(() => {
+          el.textContent += text.charAt(i);
+          i++;
+          if (i >= text.length) {
+            clearInterval(timer);
+            setTimeout(() => el.classList.remove('typing'), 500);
+          }
+        }, 42);
+      }
+    })();
+
+    (function () {
+      const lines = document.querySelectorAll('.letter-line');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            lines.forEach((line, index) => {
+              setTimeout(() => line.classList.add('reveal'), index * 180);
+            });
+            revealObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+
+      if (lines.length) {
+        revealObserver.observe(lines[0].closest('.letter-card'));
+      }
+    })();
+
+    (function () {
+      document.querySelectorAll('.flip-card').forEach(card => {
+        const toggle = () => card.classList.toggle('is-flipped');
+        card.addEventListener('click', toggle);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+    })();
+
+    (function () {
+      const btn = document.getElementById('surpriseBtn');
+      const msg = document.getElementById('surpriseMessage');
+
+      btn.addEventListener('click', () => {
+        msg.classList.add('show');
+        launchConfetti(120);
+      });
+
+      function launchConfetti(count) {
+        const colors = ['#f7e7c6', '#f2d8dc', '#d6b06b', '#fff4ea', '#ffd4e0'];
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti';
+          const left = Math.random() * 100;
+          const duration = 3 + Math.random() * 2.8;
+          const delay = Math.random() * .7;
+          const sizeW = 6 + Math.random() * 8;
+          const sizeH = 10 + Math.random() * 14;
+          const rotate = Math.random() * 360;
+          const drift = (Math.random() - 0.5) * 220 + 'px';
+
+          piece.style.left = left + 'vw';
+          piece.style.width = sizeW + 'px';
+          piece.style.height = sizeH + 'px';
+          piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.animationDuration = duration + 's';
+          piece.style.animationDelay = delay + 's';
+          piece.style.transform = 'rotate(' + rotate + 'deg)';
+          piece.style.setProperty('--x-end', drift);
+
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), (duration + delay) * 1000 + 300);
+        }
+      }
+    })();
+
+    (function () {
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        particles = Array.from({ length: Math.min(40, Math.floor(w / 35)) }, createParticle);
+      }
+
+      function createParticle() {
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2.2 + 0.5,
+          dx: (Math.random() - 0.5) * 0.18,
+          dy: -(Math.random() * 0.25 + 0.08),
+          a: Math.random() * 0.45 + 0.12
+        };
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255, 241, 226, ${p.a})`;
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = 'rgba(214,176,107,.18)';
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          p.x += p.dx;
+          p.y += p.dy;
+
+          if (p.y < -10 || p.x < -10 || p.x > w + 10) {
+            p.x = Math.random() * w;
+            p.y = h + 10;
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      draw();
+      window.addEventListener('resize', resize);
+    })();
+  </script>
+</body>
+</html>
